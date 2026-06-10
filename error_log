@@ -1,0 +1,10 @@
+[24-Apr-2017 01:26:40 CST6CDT] PHP Parse error:  syntax error, unexpected ''><li>'' (T_CONSTANT_ENCAPSED_STRING), expecting ',' or ';' in /home/meet/public_html/earnassured/application/views/layout/layout.php on line 906
+[24-Apr-2017 01:26:40 CST6CDT] PHP Parse error:  syntax error, unexpected ''><li>'' (T_CONSTANT_ENCAPSED_STRING), expecting ',' or ';' in /home/meet/public_html/earnassured/application/views/layout/layout.php on line 906
+[24-Apr-2017 01:26:40 CST6CDT] PHP Parse error:  syntax error, unexpected ''><li>'' (T_CONSTANT_ENCAPSED_STRING), expecting ',' or ';' in /home/meet/public_html/earnassured/application/views/layout/layout.php on line 906
+[24-Apr-2017 01:26:55 CST6CDT] PHP Parse error:  syntax error, unexpected 'site_url' (T_STRING), expecting ',' or ';' in /home/meet/public_html/earnassured/application/views/layout/layout.php on line 906
+[24-Apr-2017 01:36:15 CST6CDT] PHP Fatal error:  Call to a member function get_email_template() on null in /home/meet/public_html/earnassured/application/controllers/account/Account.php on line 35
+[24-Apr-2017 01:37:33 CST6CDT] PHP Fatal error:  Call to a member function getuser() on null in /home/meet/public_html/earnassured/application/controllers/account/Account.php on line 42
+[24-Apr-2017 01:38:17 CST6CDT] PHP Fatal error:  Call to a member function getuser() on null in /home/meet/public_html/earnassured/application/controllers/account/Account.php on line 44
+[24-Apr-2017 08:35:34 CST6CDT] PHP Fatal error:  Cannot use isset() on the result of a function call (you can use "null !== func()" instead) in /home/meet/public_html/earnassured/application/controllers/Coming.php on line 56
+[26-Apr-2017 01:38:36 CST6CDT] PHP Fatal error:  require(): Failed opening required '/home/meet/public_html/earnassured/application//libraries/REST_Controller.php' (include_path='.:/usr/lib/php:/usr/local/lib/php') in /home/meet/public_html/earnassured/application/controllers/Provide_api.php on line 2
+[27-Apr-2017 01:23:30 CST6CDT] PHP Parse error:  syntax error, unexpected 'else' (T_ELSE) in /home/meet/public_html/earnassured/application/controllers/Provide_api.php on line 1033

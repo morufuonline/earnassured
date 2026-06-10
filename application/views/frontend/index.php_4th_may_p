@@ -1,0 +1,236 @@
+<!--<div class="home-bg">
+	<div class="box-cover main-box-cover">
+	    <div class="jumbotron-custom">
+		<h1>Earn Assured</h1>
+		<span class="border-modern-item-1"></span><span class="border-modern-item-2"></span><span class="border-modern-item-3"></span><span class="border-modern-item-4"></span>
+		<h4>A community of people providing each other financial help on the principle of gratuitousness...</h4>
+		<a href="how-it-works" class="btn btn-primary">Find out how it works<span class="badge"></span></a>
+	    </div>
+	</div>
+</div>-->
+
+
+<!-- slider -->
+
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="slides">
+            <div id="carousel-example-generic" class="carousel slide" data-ride="carousel">
+                <ol class="carousel-indicators">
+                    <li data-target="#carousel-example-generic" data-slide-to="0" class="active"></li>
+                    <li data-target="#carousel-example-generic" data-slide-to="1"></li>
+                    <li data-target="#carousel-example-generic" data-slide-to="2"></li>
+                </ol>
+                <div class="carousel-inner">
+                    <div class="item active">
+					<div class="cap"></div>
+                        <img src="<?php echo base_url('images/banner.jpg');?>" alt="First slide">
+                        <div class="carousel-caption">
+                            <h1>Earn Assured</h1>
+                           <h4>A community of people providing each other financial help on the principle of gratuitousness...</h4>
+		<a href="how-it-works" class="btn btn-primary">Find out how it works<span class="badge"></span></a>
+                        </div>
+                    </div>
+                    <div class="item">
+					<div class="cap"></div>
+                        <img src="<?php echo base_url('images/banner-1.jpg');?>" alt="Second slide">
+                        <div class="carousel-caption">
+                            <h1>Earn Assured</h1>
+                            <h4>A community of people providing each other financial help on the principle of gratuitousness...</h4>
+		<a href="how-it-works" class="btn btn-primary">Find out how it works<span class="badge"></span></a>
+                        </div>
+                    </div>
+                    <div class="item">
+					<div class="cap"></div>
+                        <img src="<?php echo base_url('images/banner4.jpg');?>" alt="Third slide">
+                        <div class="carousel-caption">
+                            <h1>Earn Assured</h1>
+                            <h4>A community of people providing each other financial help on the principle of gratuitousness...</h4>
+		<a href="how-it-works" class="btn btn-primary">Find out how it works<span class="badge"></span></a>
+                        </div>
+                    </div>
+                </div>
+                <a class="left carousel-control" href="#carousel-example-generic" data-slide="prev">
+                    <span class="glyphicon glyphicon-chevron-left"></span></a><a class="right carousel-control"
+                        href="#carousel-example-generic" data-slide="next"><span class="glyphicon glyphicon-chevron-right">
+                        </span></a>
+            </div>
+            
+    </div>
+</div>
+<div id="push">
+</div>
+
+</div>
+
+
+
+
+<div class="container fixed servi">
+	<div class="row">
+		<div class="col-md-6 col-sm-12">
+			<div class="box-circle brdr-rt-btm">
+			    <div class="icn"><img src="images/helper-com.png"></div>
+				<h4 class="heading">Access to helper community</h4>
+				<p>We give you a technical basic program, which helps millions of participants worldwide to find those who NEED help, and those who are ready to PROVIDE help for FREE</p>
+			</div>
+		</div>
+		<div class="col-md-6 col-sm-12 ">
+			<div class="box-circle brdr-btm">
+			    <div class="icn"><img src="images/no-ledger.png"></div>
+				<h4 class="heading">no lenders & no debtors</h4>
+				<p>There are no lenders and no debtors. Everything is very simple: one participant asks for help - another one helps..</p>
+			</div>
+		</div>
+		<div class="col-md-6 col-sm-12">
+			<div class="box-circle brdr-rt">
+				<div class="icn"><img src="images/bonus-inc.png"></div>
+				<h4 class="heading">30-50% Bonus Increment</h4>
+				<p>When you provide help to a member, another will provide help to you with 30% Increase if help was provided in Local Currency and 50% increase if in Bitcoin in 30 days maximum. If you are willing to do so join us now</p>
+			</div>
+		</div>
+		<div class="col-md-6 col-sm-12">
+			<div class="box-circle">
+				<div class="icn"><img src="images/automated.png"></div>
+				<h4 class="heading">Fully Automated System</h4>
+				<p>All funds transferred to other participants are help given at your own good to another participant, absolutely gratis.</p>
+			</div>
+		</div>
+		<div class="col-md-12 col-sm-12">
+	
+	</div>
+	</div>
+</div>
+
+
+
+<div class="donation bottom50 ">
+<div class="container-fluid">
+	<div class="row">
+	<div class="bg-black">
+		<div class="col-md-6 col-md-offset-3 col-sm-12 vm">
+			<h2>VERY IMPORTANT!</h2>
+<p>There is <strong>NO Central Account</strong> where all the System money flows to (and where it can be easily stolen from). All the money is only on the banking accounts of the participants themselves, on a lot of thousand and million private accounts of participants. 
+
+Participants transfer to <strong>each other directly</strong>, without intermediaries, we only regulates the process - nothing more.</p>
+		</div>
+			</div>
+	</div>
+</div>
+</div>
+ <div class="container ques bottom50">
+	<div class="row">
+	
+		<div class="col-md-6 col-sm-12 about">
+			
+			<h3>EARN ASSURED  is not a bank, we do not collect your money, we are not an Online business, HYIP, investment, Loan or MLM program.</h3>
+			
+			<p>EARN ASSURED  is a community where people help each other. We provide you a technical basic program/avenue, which helps millions of participants worldwide to find those who NEED help, and those who are ready to PROVIDE help for FREE. </p>
+
+<!--<p>All funds transferred to other participants are help given by your own good will to another one, absolutely gratis. If you are completely confident and certain in your actions and make your mind to participate, we kindly ask you to study carefully all warnings and instructions first. In cases of any matter regarding the topic our online consultants are ready to help and answer all your questions</p>-->
+		</div>
+		<div class="col-md-6 col-sm-12  aboutss">
+		<img src="images/about-img.jpg" width="100%">
+		</div>
+</div>
+ </div> 
+ 
+<section class="bg-faq">
+ <div class="container ">
+ 	<div class="row">
+		<div class="col-md-6 col-sm-12 helper-community">
+			<h3>A Community of <span>helpers</span></h3>
+			<p>EARN ASSURED is a community of people providing each other financial help on the principle of gratuitousness, reciprocity and benevolence. InEARN ASSURED  you don’t have to make contracts or pledge your property, there are no lenders and no debtors. Everything is very simple: one participant asks for help – another one helps. The only thing thatEARN ASSURED  demands from its participants is to be honest and kind to each other. You ask for financial help when you need it, you give financial help when you are able to do it. </p>
+
+		</div>
+		
+		<div class="col-md-6 col-sm-12 fund">
+			<h3>Fund <span>Dissemination</span></h3>
+
+<p>EARN ASSURED is committed to serve humanity by integrating resources for people in need. Recognize the innate worth of all people and the value of diversity, Work to ensure equal opportunity to everyone, irrespective of race, gender, color, class, ethnicity, disability and location. You can help one and will get help from others which will return you a 30% in Local Currency or 50% in Bitcoin in 30 days maximum. If you are willing to do so join us now.</p>
+		</div>
+		
+	</div>
+	</div>
+	</div>
+	</section>
+<section class="contactt">
+	<div class="section-fw light-color">
+	   <div class="container-fw">
+		<div class="row">
+			
+				<div class="col-md-6 no-padding image-background cover no-padding city">
+				
+				</div>
+			
+				<div class="col-md-6 col-md-offset-6 padding-medium form-minimal">
+					
+					
+							<div class="login-page box white padding-medium">
+									<?php echo form_open(site_url("login/pro")) ?>
+				<!-- <input type="hidden" name="csrf_test_name" value="b300969688bf42567015112833ee9d3d" style="display:none;"> -->
+				                  <h1>Contact Us</h1>
+								  <div class="input-group">
+									  <span class="input-group-addon white-form-bg"><span class="glyphicon glyphicon-user"></span></span>
+									  <input type="text" name="email" class="form-control" placeholder="Email or Username">
+								  </div><br>
+								  <div class="input-group">
+									  <span class="input-group-addon white-form-bg"><span class="glyphicon glyphicon-lock"></span></span>
+									  <input type="password" name="pass" class="form-control" placeholder="Password">
+								  </div>
+								<p class="decent-margin"><input type="submit" class="btn btn-primary form-control" value="Login"></p>
+								<p class="decent-margin"><a href="http://earnassured.ecoveeducation.com/login/forgotpw">Forgotten Password?</a></p>
+										<hr> 
+								<p class="decent-margin"><a href="http://earnassured.ecoveeducation.com/register" class="btn btn-success form-control">Register an Account</a></p>
+									<h1><strong><a target="_blank" href="http://support.ecoveeducation.com">Submit a Ticket</a></strong></h1>
+							  </form> 
+							
+						</div>
+						</div>
+						
+					</div>
+			 </div>
+			 </div>
+	
+</section>
+<div class="choose_us">
+      
+
+       <div class="container">
+            <div class="row" style="padding-bottom:25px">
+                <div class="col-xs-12" style="text-align:center; color:#fff;">
+                    <h2>Personal mobile account</h2>
+					<p>Technologies are developing and our company does not stand still. Investments and deposits in your phone. Mobile applications on popular platforms</p>
+                </div>
+                <div class="col-xs-12 col-sm-4 reasons_block1">
+                    <p></p><div class="appst-img"></div><p></p>
+                    
+                </div>
+						
+                <div class="col-xs-12 col-sm-4 reasons_block2">
+                    <p></p><div class="playmr-img"></div><p></p>
+                    
+                    
+                </div>
+				
+				<div class="col-xs-12 col-sm-4 reasons_block1">
+                    <p></p><div class="win-img"></div><p></p>
+                    
+                </div>
+                
+            </div>
+        </div>
+    </div>
+	
+	<div class="non-pro">
+	<div class="container">
+	<div calss="row">
+	<div class="np">
+	<h3>Non-profit oriented goals</h3>
+
+<p>EARN ASSURED is a non-profit organization managed by a dedicated team of volunteers who are also Participants in the Platform. We are a non-denominational group, supported by the team members, who are committed to provide financial and social opportunities and to promote well being to everyone in world.</p>
+	</div>
+	</div>
+	</div>
+	</div>

@@ -1,0 +1,448 @@
+	<div class="clearfix"></div>
+	<div class="white-area-content">
+<div class="db-header clearfix">
+    <div class="page-header-title"> <span class="glyphicon glyphicon-cog"></span> <?php echo "Dashboard"; ?>
+
+    </div>
+       </div>
+    <?php
+    if($this->user->info->ID!='1')
+    {
+    	?>
+    	<div class="alert alert-success">
+  <strong></strong> Your Email Is Now Verified.
+</div>
+<?php
+    }
+    ?>
+</div>
+
+<p><?php echo lang("calculhmac(clent, data)tn_510") ?></p>
+<div class="panel panel-default dashb">
+<div class="panel-body">
+	 <div class="row">
+	  <div class="col-lg-4 col-xs-12">
+<div class="panel panel-widget"> 
+<div class="panel-title">
+General Stats
+</div>
+<div class="panel-body">
+	<?php
+		
+		if($this->user->info->ID=='1')
+		{
+?>
+<div class="easypie" data-percent="100"><span>100%</span>Cred Score<canvas height="110" width="110"></canvas></div>
+ <div class="easypie" data-percent="100">
+ 	<font color="green"><b>Account<br>Active</b></font><canvas height="110" width="110"></canvas></div>
+<?php
+		}
+else
+{
+	foreach ($cred_score as $row) {
+?>	
+	
+		<div class="easypie" data-percent="<?php echo $row->score;?>"><span><?php echo $row->score; }?>%</span>Cred Score<canvas height="110" width="110"></canvas></div>
+ <div class="easypie" data-percent="100">
+ 	<?php
+ 	 foreach($users as $user)
+ 	{
+	 	if($user->id == $this->user->info->ID)
+	 		{
+	 			if($user->status == '1')
+	 			{
+	 				?>
+ 	<font color="green"><b>Account<br>Active</b></font><canvas height="110" width="110"></canvas>
+ </div>
+ 	<?php
+ }
+
+	 		if($user->status == '0')
+	 		{
+	 		?>
+ 		<font color="red"><b>Account<br>Blocked</b></font><canvas height="110" width="110"></canvas></div>
+ <?php
+}
+?>
+<?php
+}
+}
+}
+?>
+ 
+
+ 
+
+</div>
+</div>
+ 
+ 
+
+
+
+</div>
+
+<div class="col-lg-8 col-xs-12">
+<div class="widget socialbox bg-clr" >
+<p class="text">
+	<?php
+	foreach ($offered as $row) {
+		foreach($users as $user)
+		{
+			if($user->id == $row->user_id)
+			{
+		?>
+<font size="3"> <?php echo $user->username; ?> Offered : <?php echo $row->amount_off; ?></font>
+<br><font size="2"> <?php echo $row->start_date; ?></font><br>
+			<?php
+			}
+		}
+		?>
+
+<?php
+}
+?>
+ </p>
+ 
+</div>
+
+</div>
+
+<div class="col-lg-8 col-xs-12">
+<div class="widget socialbox bg-clr-a"> 
+<p class="text">
+	<?php
+	foreach ($received as $row) {
+		foreach($users as $user)
+		{
+			if($user->id == $row->paired_with)
+			{
+	?>
+<font size="3"> <?php echo $user->username; ?> received : <?php echo $row->amount_off; ?></font>
+<br><font size="2"> <?php echo $row->start_date; ?></font><br>
+			<?php
+			}
+		}
+	}
+			?>
+</p></div>
+</div>
+<div class="col-lg-12 col-xs-12">
+<div class="panel panel-widget">
+<div class="panel-title">
+PENDING "PROVIDE HELP" <span class="label label-warning"></span>
+</div>
+<div class="panel-search">
+</div>
+<div class="panel-body table-responsive border">
+<table class="table table-hover table-striped">
+<thead>
+<tr>
+<th>REQ ID</th>
+<th>Amount</th>
+<th>Match Date</th>
+<th>Penalty Date</th>
+<th>Recipient</th>
+
+</tr>
+</thead>
+<tbody>
+</tbody>
+<?php
+foreach ($pendingprovide as $row) {
+?>
+<tr>
+<td><?php echo $row->ph_id; ?></td>
+<td><span class="right label label-success"><?php echo $row->amount_off; ?></span></td>
+<td><?php echo $row->match_date; ?></td>
+<td><?php echo $row->expire_date; ?></td>
+<?php
+if($row->paired_with == '0')
+{
+	echo '<td>No Paired Member</td>';
+}
+else
+{
+foreach ($users as $user) 
+	{
+		if($user->id == $row->paired_with)
+		{
+
+	?>
+
+<td><?php echo $user->username; ?></td>
+	<?php
+		}
+	}
+	?>
+</tr>
+<?php
+}
+}
+?>
+</table>
+</div>
+</div>
+<div class="panel panel-widget">
+<div class="panel-title">
+PENDING "GET HELP"<span class="label label-warning"></span>
+</div>
+<div class="panel-search">
+</div>
+<div class="panel-body table-responsive">
+<table class="table table-hover table-striped">
+<thead>
+<tr>
+<th>REQ ID</th>
+<th>Paired Amount</th>
+<th>Match Date</th>
+<th>Penalty Date</th>
+<th>Payment By</th>
+</tr>
+</thead>
+<tbody>
+</tbody>
+<?php
+foreach ($pendingget as $row) {
+?>
+<tr>
+<td><?php echo $row->ph_id; ?></td>
+<td><span class="right label label-success"><?php echo $row->amount_off; ?></span></td>
+<td><?php echo $row->match_date; ?></td>
+<td><?php echo $row->expire_date; ?></td>
+<?php
+if($row->user_id == '0')
+{
+	echo '<td>No Paired Member </td>';	
+}
+else
+{
+foreach ($users as $user) 
+	{
+		if($user->id == $row->user_id)
+		{
+	?>
+	<td><?php echo $user->username; ?></td>
+	<?php
+		}
+	}
+	?>
+</tr>
+<?php
+}
+}
+?>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+
+ 
+
+
+<div class="row">
+ <div class="col-md-12 col-lg-12">
+
+
+ 
+<div class="col-lg-12 col-md-12 panel panel-widget">
+<div class="panel-title">
+LAST 10 MUTUAL PROFIT CONFIRMED PAYMENTS<span class="label label-warning"></span>
+</div>
+<div class="panel-search">
+</div>
+<div class="panel-body table-responsive">
+<table class="table table-hover table-striped">
+<thead>
+<tr>
+<th>DATE</th>
+<th>MEMBER</th>
+<th>AMOUNT RECEIVED</th>
+</tr>
+</thead>
+<tbody>
+	<?php
+	foreach ($confirmed as $confirm) {
+		?>
+<tr>
+<td><font size="2"><?php echo $confirm->match_date; ?></font></td>
+<?php
+foreach ($users as $user) {
+	if($user->id == $confirm->paired_with)
+	{
+?>
+<td><font size="2"><?php echo $user->username; ?></font></td>
+<?php
+}
+}
+?>
+<td><span class="right label label-success"><?php echo $confirm->amount_off; ?></span></td>
+</tr>
+<?php
+}
+?>
+</table>
+</div>
+</div>
+</div>
+ 
+ 
+<div class="col-md-12 col-lg-12">
+ 
+<div class="panel panel-widget">
+<div class="panel-title">
+My Maturing Donations (Top 7)
+<ul class="panel-tools panel-tools-hover">
+
+</ul>
+</div>
+<div class="panel-body">
+<ul class="basic-list">
+	<?php 
+	foreach ($mymaturing as $row) {
+		foreach($users as $user)
+		{
+			if($user->id == $row->user_id)
+			{
+		?>
+<li><?php echo $row->amount_off; ?> usd <span class="right label label-danger"></span></li>
+			<?php
+			}
+		}
+	}
+			?>
+</ul>
+</div>
+</div>
+ 
+<div class="panel panel-widget">
+<div class="panel-title">
+Last 8 Testimonies (India)
+<!--<ul class="panel-tools panel-tools-hover">
+<li><a class="icon"><i class="fa fa-refresh"></i></a></li>
+<li><a class="icon minimise-tool"><i class="fa fa-minus"></i></a></li>
+<li><a class="icon expand-tool"><i class="fa fa-expand"></i></a></li>
+<li><a class="icon closed-tool"><i class="fa fa-times"></i></a></li>
+</ul>-->
+</div>
+<div class="panel-body">
+<div class="row testimonial">
+<?php
+	foreach($testimonial as $row) 
+	{
+		foreach($users as $user)
+		{
+			if($user->username == $row->username)
+			{
+		?>
+                <!--First column -->
+                <div class="col-lg-12 mb-r">
+
+                    <!--Card-->
+                    <div class="card testimonial-card">
+
+                        <!--Background color-->
+                        <div class="card-up">
+                        </div>
+
+                        <!--Avatar-->
+
+                        <div class="avatar">
+  <?php if($user->profile_pic == '')   // Checking wheather it contain image or not
+		{
+			?>
+		<img src=<?php base_url(); ?>/uploads/noimage.jpeg alt="img" class="img">
+		<?php
+
+		}
+else 
+{?>
+			
+	<img alt="Sample avatar image" class="rounded-circle img-responsive" src="<?php base_url(); ?>/uploads/<?php echo $user->profile_pic;?>">
+  <?php  } ?>
+			       </div>
+                        <div class="card-block">
+                            <!--Name-->
+                            <h4 class="card-title">Anna Doe</h4>
+                            <hr>
+                            <!--Quotation-->
+                            <p><?php  echo $row->message; ?> </p>
+                        </div>
+
+                    </div>
+                    <!--/.Card-->
+                </div>
+		  <?php } }  } ?>
+                <!--First column -->
+
+                
+
+              
+
+            </div>
+			
+			
+<!--<div class="panel-body">
+<ul class="basic-list">
+<li> My name is Blessing Uche. I am a participant in Mutual Profit Nigeria.
+I provided a help of N120,000 on 12/01/2017 and received total sum of N258,000 with my referral bonus inclusive on 11/02/2017.
+Mutual Profit really pays! May Mutual Profit lives for ever!&nbsp;&nbsp;<br><span class="right label label-primary">Blessing Uche</span><br><span class="right label label-success">258,000</span><br></li><li> My name is Smart, I am Mutual Profit participant. I provided help of N50,000 on the 7th of January,2017 and I requested for help of N69,000 on the 8th of February, 2017 including Registration bonus. I am so happy. Long Live Mutual Profit.&nbsp;&nbsp;<br><span class="right label label-primary">Smart</span><br><span class="right label label-success">69,000</span><br></li><li> I am enwerem uzoma from FCT I pH 50k 18 January and today 17th February I go an alert of 74k (plus referral) Mutual Profit is a good choice after all.&nbsp;&nbsp;<br><span class="right label label-primary">Enwerem Uzoma E</span><br><span class="right label label-success">74,000</span><br></li><li> My name is ukaejioha Thankgod,I PH help of 100000 at the end of 1month I received help of 130000#,long life Mutual Profit.&nbsp;&nbsp;<br><span class="right label label-primary">Ukaejioha thankgod</span><br><span class="right label label-success">130,000</span><br></li><li> I provided help with 150 USD, after 30 days I received help of 288 USD including referral bonuses.
+Mutual Profit has really made my day in the online space!!!
+Long live Mutual Profit!!!&nbsp;&nbsp;<br><span class="right label label-primary">Frank Isaac</span><br><span class="right label label-success">$ 288</span><br></li><li> Wow I never believed it till I got alert today. I provided help of 50k and got help of 69k after 30 days. I love Mutual Profit.&nbsp;&nbsp;<br><span class="right label label-primary">ESTHER DARA</span><br><span class="right label label-success">69,000</span><br></li><li> I am soo hapi abt gethelpworldwide.com that came in Nigeria I provided help of 40.000 then on the, 12/2/2017 I got my money back wch is 56.000naire thankz gethelpworldwide.com for coming into Nigeria&nbsp;&nbsp;<br><span class="right label label-primary">Okpalla.H.</span><br><span class="right label label-success">56,000</span><br></li><li> I PH of 500k nd GH 660k including referral bonus&nbsp;&nbsp;<br><span class="right label label-primary">Adetayo adebola</span><br><span class="right label label-success">660,000</span><br></li>
+</ul><br>
+<a href="#"><span class="right label label-danger">View More Testimonies</span></a>
+</div>-->
+</div> 
+ 
+</div>
+ </div>
+ 
+
+<div class="col-md-12 col-lg-3">
+<!--<div class="panel panel-widget">
+<div class="panel-title">
+Inbox <span class="label label-danger">5</span>
+<ul class="panel-tools">
+<li><a class="icon minimise-tool"><i class="fa fa-minus"></i></a></li>
+<li><a class="icon expand-tool"><i class="fa fa-expand"></i></a></li>
+<li><a class="icon closed-tool"><i class="fa fa-times"></i></a></li>
+</ul>
+</div>
+<!--<div class="panel-body" style="display: block;">
+<ul class="mailbox-inbox">
+<li>
+<a href="#" class="item clearfix">
+<img src="<?php //base_url(); ?>/images/profileimg.png" alt="img" class="img">
+<span class="from">System Admin</span>
+Your credibility score has been dropped to zero as penalty for not providing the donation you promised. You have also lost all your pending referral bonuses <br><br>Please contact support for possible reactivation of account <span class="date">2017-02-28 23:08:15</span>
+</a>
+</li>
+<li>
+<a href="#" class="item clearfix">
+<img src="<?php //base_url(); ?>/images/profileimg.png" alt="img" class="img">
+<span class="from">System Admin</span>
+You are required to provide help of $ 500.00 to Edna <span class="date">2017-02-27 19:09:18</span>
+</a>
+</li>
+<li>
+<a href="#" class="item clearfix">
+<img src="<?php //base_url(); ?>/images/profileimg.png" alt="img" class="img">
+<span class="from">System Admin</span>
+You are required to provide help of $ 300.00 to Ekelaka Lisa <span class="date">2017-02-26 02:24:40</span>
+</a>
+</li>
+<li>
+<a href="#" class="item clearfix">
+<img src="<?php //base_url(); ?>/images/profileimg.png" alt="img" class="img">
+<span class="from">System Admin</span>
+You cancelled your offer to provide help of 200.00, 5% credibility score deducted from your account as penalty <span class="date">2017-02-16 07:01:12</span>
+</a>
+</li>
+</ul>
+</div>
+</div>-->
+</div>

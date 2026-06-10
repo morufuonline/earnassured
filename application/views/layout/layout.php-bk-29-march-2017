@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Earnassured</title>         
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <!-- Bootstrap -->
+        <link href="<?php echo base_url();?>bootstrap/css/bootstrap.min.css" rel="stylesheet" media="screen">
+
+         <!-- Styles -->
+        <link href="<?php echo base_url();?>styles/main.css" rel="stylesheet" type="text/css">
+        <link href="<?php echo base_url();?>styles/dashboard.css" rel="stylesheet" type="text/css">
+        <link href="<?php echo base_url();?>styles/responsive.css" rel="stylesheet" type="text/css">
+        <link href="https://cdn.datatables.net/1.10.13/css/jquery.dataTables.min.css" rel="stylesheet" type="text/css">
+         
+        <!-- <link href='http://fonts.googleapis.com/css?family=Open+Sans:400,500,600,700' rel='stylesheet' type='text/css'> -->
+        <!-- <link rel="stylesheet" href="//ajax.googleapis.com/ajax/libs/jqueryui/1.10.4/themes/smoothness/jquery-ui.css" /> -->
+
+        <!-- SCRIPTS -->
+        <script type="text/javascript">
+        var global_base_url = "<?php echo site_url('/') ?>";
+        </script>
+        <!-- <script src="//ajax.googleapis.com/ajax/libs/jquery/1.10.2/jquery.min.js"></script> -->
+        <script src="<?php echo base_url();?>js/jquery.min.js"></script>
+        <script src="<?php echo base_url();?>bootstrap/js/bootstrap.min.js"></script>
+        <script src="<?php echo base_url();?>js/jquery-ui.min.js"></script>
+        <script src="https://cdn.datatables.net/1.10.13/js/jquery.dataTables.min.js"></script>
+        <!-- <script src="//ajax.googleapis.com/ajax/libs/jqueryui/1.10.4/jquery-ui.min.js"></script> -->
+
+
+
+        <!-- Favicon: http://realfavicongenerator.net -->
+        <!--<link rel="apple-touch-icon" sizes="57x57" href="<?php echo base_url() ?>images/favicon/favicon.png">
+        <link rel="apple-touch-icon" sizes="60x60" href="<?php echo base_url() ?>images/favicon/favicon.png">
+        <link rel="apple-touch-icon" sizes="72x72" href="<?php echo base_url() ?>images/favicon/favicon.png">
+        <link rel="apple-touch-icon" sizes="76x76" href="<?php echo base_url() ?>images/favicon/favicon.png">
+       
+        <link rel="manifest" href="<?php echo base_url() ?>images/favicon/manifest.json">
+        <link rel="mask-icon" href="<?php echo base_url() ?>images/favicon/safari-pinned-tab.svg" color="#5bbad5">
+        <link rel="shortcut icon" href="<?php echo base_url() ?>images/favicon/favicon.ico">-->
+		<link rel="icon" type="image/png" href="<?php echo base_url() ?>images/favicon/favicon.png" sizes="32x32">
+        <link rel="icon" type="image/png" href="<?php echo base_url() ?>images/favicon/favicon.png" sizes="16x16">
+        <meta name="msapplication-TileColor" content="#da532c">
+        <meta name="msapplication-config" content="<?php echo base_url() ?>images/favicon/browserconfig.xml">
+        <meta name="theme-color" content="#ffffff">
+
+
+        <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+        <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+        <!--[if lt IE 9]>
+          <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+          <script src="https://oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
+        <![endif]-->
+        
+
+        <script type="text/javascript">
+            $(document).ready(function() {
+                $( document ).tooltip();
+            });
+			
+				 $(document).ready(function () {
+    $(".mobile").click(function () {
+        $('.newnav').not($(this).children("ul").toggle();
+        
+    });
+});
+        </script>
+	
+
+        <!-- CODE INCLUDES -->
+        <?php echo $cssincludes ?> 
+    </head>
+    <body>
+
+    <nav class="navbar navbar-header2 navbar-inverse navbar-fixed-top">
+      <div class="container-fluid">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <!-- <a class="navbar-brand" href="<?php echo site_url() ?>" title="<?php echo $this->settings->info->site_name ?>"><img src="<?php echo base_url() ?><?php echo $this->settings->info->upload_path_relative ?>/<?php echo $this->settings->info->site_logo ?>" width="123" height="32"></a> -->
+          <a class="navbar-brand" href="<?php echo site_url() ?>" title="<?php echo $this->settings->info->site_name ?>"><img src="<?php echo base_url(); ?>/uploads/logo.png"></a>
+        </div>
+        <div id="navbar" class="navbar-collapse collapse">
+          <ul class="nav navbar-nav navbar-right">
+          <?php if($this->user->loggedin) : ?>
+            <li class="user_bit"><!-- <img src="<?php echo base_url() ?><?php echo $this->settings->info->upload_path_relative ?>/<?php echo $this->user->info->avatar ?>" class="user_avatar"> --> <a href="<?php echo site_url("dashboard") ?>"><?php echo $this->user->info->username ?></a></li>
+            <li><a href="<?php echo site_url("login/logout/" . $this->security->get_csrf_hash()) ?>"><?php echo lang("ctn_149") ?></a></li>
+          <?php else : ?>
+          <li><a href="<?php echo site_url("login") ?>"><?php echo lang("ctn_150") ?></a></li>
+            <li><a href="<?php echo site_url("register") ?>"><?php echo lang("ctn_151") ?></a></li>
+          <?php endif; ?>
+          </ul>
+          <?php /*echo form_open(site_url("members/search"), array("class" => "navbar-form navbar-right")); ?>
+            <input type="text" class="form-control" name="search" placeholder="<?php echo lang("ctn_152") ?> ...">
+          <?php echo form_close()*/ ?>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container-fluid">
+   
+      <div class="row">
+        <div class="col-sm-3 col-md-2 sidebar">
+        <?php if(isset($sidebar)) : ?>
+          <?php echo $sidebar ?>
+        <?php endif; ?>
+		  <button type="button" id="mobile-btn" data-toggle="collapse" data-target=".newnav" aria-expanded="false" aria-controls="navbar">Menu
+			<span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+		  </button>
+          <ul class="newnav nav nav-sidebar" id="newnav">
+            <?php if($this->user->loggedin && isset($this->user->info->user_role_id) && 
+           ($this->user->info->admin || $this->user->info->admin_settings || $this->user->info->admin_members || $this->user->info->admin_payment)
+
+           ) : ?>
+            <li id="admin_sb">
+              <a data-toggle="collapse" data-parent="#admin_sb" href="#admin_sb_c" class="collapsed <?php if(isset($activeLink['admin'])) echo "active" ?>" >
+                <span class="glyphicon glyphicon-wrench sidebar-icon"></span> <?php echo lang("ctn_157") ?>
+                <span class="plus-sidebar"><span class="glyphicon glyphicon-chevron-down"></span></span>
+              </a>
+              <div id="admin_sb_c" class="panel-collapse collapse sidebar-links-inner <?php if(isset($activeLink['admin'])) echo "in" ?>">
+                <ul class="inner-sidebar-links">
+                  <?php if($this->user->info->admin || $this->user->info->admin_settings) : ?>
+                    <li class="<?php if(isset($activeLink['admin']['settings'])) echo "active" ?>"><a href="<?php echo site_url("admin/settings") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo lang("ctn_158") ?></a></li>
+                    <li class="<?php if(isset($activeLink['admin']['social_settings'])) echo "active" ?>"><a href="<?php echo site_url("admin/social_settings") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo lang("ctn_159") ?></a></li>
+                  <?php endif; ?>
+                  <?php if($this->user->info->admin || $this->user->info->admin_members) : ?>
+                  <li class="<?php if(isset($activeLink['admin']['members'])) echo "active" ?>"><a href="<?php echo site_url("admin/members") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo lang("ctn_160") ?></a></li>
+                  <?php endif; ?>
+                  <?php if($this->user->info->admin) : ?>
+                  <li class="<?php if(isset($activeLink['admin']['user_roles'])) echo "active" ?>"><a href="<?php echo site_url("admin/user_roles") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo lang("ctn_316") ?></a></li>
+                  <?php endif; ?>
+                  <?php if($this->user->info->admin) : ?>
+                    <li class="<?php if(isset($activeLink['admin']['email_templates'])) echo "active" ?>"><a href="<?php echo site_url("admin/email_templates") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo lang("ctn_163") ?></a></li>
+                  <?php endif; ?>
+                </ul>
+              </div>
+            <?php endif; ?>
+            <?php /*?><li class="<?php if(isset($activeLink['home']['general'])) echo "active" ?>"><a href="<?php echo site_url() ?>"><span class="glyphicon glyphicon-home sidebar-icon"></span> <?php echo lang("ctn_154") ?> <span class="sr-only">(current)</span></a></li>
+            <li class="<?php if(isset($activeLink['members']['general'])) echo "active" ?>"><a href="<?php echo site_url("members") ?>"><span class="glyphicon glyphicon-user sidebar-icon"></span> <?php echo lang("ctn_155") ?></a></li><?php */?>
+            <?php 
+            if(!$this->user->info->admin)
+            {
+              ?>
+            <li class="<?php if(isset($activeLink['dashboard']['general'])) echo "active" ?>"><a href="<?php echo site_url("dashboard") ?>"><span class="glyphicon glyphicon-cog sidebar-icon"></span> <?php echo 'Dashboard'; //lang("ctn_156") ?></a></li>
+            <?php
+            }
+            ?>
+           <!-- <li id="admin_tl">
+              <a data-toggle="collapse" data-parent="#admin_tl" href="#admin_tl_c" class="collapsed <?php if(isset($activeLink['admin'])) echo "active" ?>" > 
+                  <span class="glyphicon glyphicon-tasks sidebar-icon"></span> <?php echo 'My Page'; //lang("ctn_341") ?>
+                  <span class="plus-sidebar"><span class="glyphicon glyphicon-chevron-down"></span></span>
+                </a>
+           <div id="admin_tl_c" class="panel-collapse collapse sidebar-links-inner <?php if(isset($activeLink['mypage'])) echo "My Page" ?>">
+                  <ul class="inner-sidebar-links">
+                    <li class="<?php if(isset($activeLink['admin']['editprofile'])) echo "active" ?>"><a href="<?php echo site_url("user/Edit_Profile") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Edit Profile'; //lang("ctn_342") ?></a></li>
+                     <li class="<?php if(isset($activeLink['admin']['changeavatar'])) echo "active" ?>"><a href="<?php echo site_url("user/change_avatar") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Change Avatar'; //lang("ctn_342") ?></a></li>
+                     <li class="<?php if(isset($activeLink['admin']['changepassword'])) echo "active" ?>"><a href="<?php echo site_url("user/change_avatar") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Change Password'; //lang("ctn_342") ?></a></li>
+                     <li class="<?php if(isset($activeLink['admin']['sendtestimonial'])) echo "active" ?>"><a href="<?php echo site_url("user/send_testimonial") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Send Testimonial'; //lang("ctn_342") ?></a></li>
+                  </ul>
+                </div>
+            </li>-->
+            <?php
+            if($this->user->info->username=='admin')
+            {
+              ?>
+              <li id="admin_my_referral">
+                <a data-toggle="collapse" data-parent="#admin_my_referral" href="#admin_my_referral_c" class="collapsed <?php if(isset($activeLink['admin'])) echo "active" ?>" >
+                  <span class="glyphicon glyphicon-tasks sidebar-icon"></span> Total Referrals
+                  <span class="plus-sidebar"><span class="glyphicon glyphicon-chevron-down"></span></span>
+                </a>
+                <div id="admin_my_referral_c" class="panel-collapse collapse sidebar-links-inner <?php if(isset($activeLink['mypage'])) echo "My Page" ?>">
+                  <ul class="inner-sidebar-links">
+                    <li class="<?php if(isset($activeLink['viewreferal']['general'])) echo "active" ?>"><a href="<?php echo site_url("admin/referal/view_referal") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'View Referrals'; //lang("ctn_342") ?></a></li>
+            
+                    <li class="<?php if(isset($activeLink['referalbonus']['general'])) echo "active" ?>"><a href="<?php echo site_url("admin/referal/view_referal/referalbonus") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Referral Bonus'; //lang("ctn_342") ?></a></li>
+                  </ul>
+                </div>
+              </li>
+            
+            
+
+            <li id="admin_get_help">
+                <a data-toggle="collapse" data-parent="#admin_get_help" href="#admin_get_help_c" class="collapsed <?php if(isset($activeLink['admin'])) echo "active" ?>" >
+                  <span class="glyphicon glyphicon-tasks sidebar-icon"></span> Help History
+                  <span class="plus-sidebar"><span class="glyphicon glyphicon-chevron-down"></span></span>
+                </a>
+                <div id="admin_get_help_c" class="panel-collapse collapse sidebar-links-inner <?php if(isset($activeLink['mypage'])) echo "My Page" ?>">
+                  <ul class="inner-sidebar-links">
+                    <li class="<?php if(isset($activeLink['makerequest']['general'])) echo "active" ?>"><a href="<?php echo site_url("admin/request/request/") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Pending Helps'; //lang("ctn_342") ?></a></li>
+
+                    <li class="<?php if(isset($activeLink['paymentrequestconfirmation']['general'])) echo "active" ?>"><a href="<?php echo site_url("admin/request/request/payment") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Completed Helps'; //lang("ctn_342") ?></a></li>
+
+                     <li class="<?php if(isset($activeLink['expireddate']['general'])) echo "active" ?>"><a href="<?php echo site_url("admin/request/request/expireddate") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Expired Helps'; //lang("ctn_342") ?></a></li>
+
+                     <li class="<?php if(isset($activeLink['unpaired']['general'])) echo "active" ?>"><a href="<?php echo site_url("admin/request/request/unpairedgethelp") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Unpaired Get Helps'; //lang("ctn_342") ?></a></li>
+                     <li class="<?php if(isset($activeLink['unpairedp']['general'])) echo "active" ?>"><a href="<?php echo site_url("admin/request/request/unpairedprovidehelp") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Unpaired Provide Helps'; //lang("ctn_342") ?></a></li>
+
+                  </ul>
+                </div>
+              </li>              
+             
+              <!-- <li id="admin_account">
+                <a data-toggle="collapse" data-parent="#admin_account" href="#admin_account_c" class="collapsed <?php if(isset($activeLink['admin'])) echo "active" ?>" >
+                  <span class="glyphicon glyphicon-tasks sidebar-icon"></span> My Account
+                  <span class="plus-sidebar"><span class="glyphicon glyphicon-chevron-down"></span></span>
+                </a>
+                <div id="admin_account_c" class="panel-collapse collapse sidebar-links-inner <?php if(isset($activeLink['mypage'])) echo "My Page" ?>">
+                 <ul class="inner-sidebar-links">
+                    <li class="<?php if(isset($activeLink['accountdetails']['general'])) echo "active" ?>"><a href="<?php echo site_url("admin/account/account/") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Account Details'; //lang("ctn_342") ?></a></li>
+
+                     <li class="<?php if(isset($activeLink['profilemanagement']['general'])) echo "active" ?>"><a href="<?php echo site_url("admin/account/account/profilemanagement") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Profile Management'; //lang("ctn_342") ?></a></li>
+
+                      <li class="<?php if(isset($activeLink['passwordchanage']['general'])) echo "active" ?>"><a href="<?php echo site_url("admin/account/account/passwordchange") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Password Change'; //lang("ctn_342") ?></a></li>
+
+
+                <li class="<?php if(isset($activeLink['logout']['general'])) echo "active" ?>"><a href="<?php echo site_url("admin/login/logout/" . $this->security->get_csrf_hash()) ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Log Out'; //lang("ctn_342") ?></a></li>
+                  </ul>   
+                </div> 
+				</li> -->
+
+                 <li id="admin_members">
+                <a data-toggle="collapse" data-parent="#admin_members" href="#admin_members_c" class="collapsed <?php if(isset($activeLink['admin'])) echo "active" ?>" >
+                  <span class="glyphicon glyphicon-tasks sidebar-icon"></span> Members
+                  <span class="plus-sidebar"><span class="glyphicon glyphicon-chevron-down"></span></span>
+                </a>
+                <div id="admin_members_c" class="panel-collapse collapse sidebar-links-inner <?php if(isset($activeLink['member'])) echo "My Page" ?>">
+                 <ul class="inner-sidebar-links">
+                    <li class="<?php if(isset($activeLink['activemember']['general'])) echo "active" ?>"><a href="<?php echo site_url("admin/member/member/") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Active Members'; //lang("ctn_342") ?></a></li>
+                    <li class="<?php if(isset($activeLink['suspendmember']['general'])) echo "active" ?>"><a href="<?php echo site_url("admin/member/member/suspendedmembers") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Suspended Members'; //lang("ctn_342") ?></a></li>
+                  </ul>
+				  </div>
+				  </li>
+				  <li id="setting_ph">
+          <a data-toggle="collapse" data-parent="#setting_ph" href="#setting_ph_c" class="collapsed <?php if(isset($activeLink['admin'])) echo "active" ?>" >
+                  <span class="glyphicon glyphicon-tasks sidebar-icon"></span> SET PH
+                  <span class="plus-sidebar"><span class="glyphicon glyphicon-chevron-down"></span></span>
+                </a>
+        <div id="setting_ph_c" class="panel-collapse collapse sidebar-links-inner <?php if(isset($activeLink['settingph'])) echo "Setting PH" ?>">
+           <ul class="inner-sidebar-links">
+                    <li class="<?php if(isset($activeLink['registerbonus']['general'])) echo "active" ?>"><a href="<?php echo site_url("admin/setph/setph") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Set Registration Bonus(Bitcoin)'; //lang("ctn_342") ?></a></li>
+                     <li class="<?php if(isset($activeLink['registerbonuslocal']['general'])) echo "active" ?>"><a href="<?php echo site_url("admin/setph/setph/setphlocal") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Set Registration Bonus(Local)'; //lang("ctn_342") ?></a></li>
+                     <li class="<?php if(isset($activeLink['phprofit']['general'])) echo "active" ?>"><a href="<?php echo site_url("admin/setph/setph/profit") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Set PH Profit(Bitcoin)'; //lang("ctn_342") ?></a></li>
+
+                      <li class="<?php if(isset($activeLink['referalbonus']['general'])) echo "active" ?>"><a href="<?php echo site_url("admin/setph/setph/referalbonus") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Set Referal Bonus'; //lang("ctn_342") ?></a></li>
+                       <li class="<?php if(isset($activeLink['releasedate']['general'])) echo "active" ?>"><a href="<?php echo site_url("admin/setph/setph/releasedays") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Set Release Days'; //lang("ctn_342") ?></a></li>
+                        <li class="<?php if(isset($activeLink['expiredph']['general'])) echo "active" ?>"><a href="<?php echo site_url("admin/setph/setph/expiredph") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Set Expired PH'; //lang("ctn_342") ?></a></li>
+                         <li class="<?php if(isset($activeLink['minimumph']['general'])) echo "active" ?>"><a href="<?php echo site_url("admin/setph/setph/minimumph") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Set Minimum PH Amount'; //lang("ctn_342") ?></a></li>
+           </ul>
+                </div>
+        </li>
+          <li id="gh_genrator">
+				  <a data-toggle="collapse" data-parent="#gh_genrator" href="#gh_genrator_c" class="collapsed <?php if(isset($activeLink['admin'])) echo "active" ?>" >
+                  <span class="glyphicon glyphicon-tasks sidebar-icon"></span> GH Generator
+                  <span class="plus-sidebar"><span class="glyphicon glyphicon-chevron-down"></span></span>
+                </a>
+				<div id="gh_genrator_c" class="panel-collapse collapse sidebar-links-inner <?php if(isset($activeLink['ghgenerator'])) echo "My Page" ?>">
+				   <ul class="inner-sidebar-links">
+                    <li class="<?php if(isset($activeLink['ghgenerator']['general'])) echo "active" ?>"><a href="<?php echo site_url("admin/ghgenerator") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Create GH Manual'; //lang("ctn_342") ?></a></li>
+                     <li class="<?php if(isset($activeLink['ghhistory']['general'])) echo "active" ?>"><a href="<?php echo site_url("admin/ghgenerator/ghhistory") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'GH History'; //lang("ctn_342") ?></a></li>
+					 </ul>
+                </div>
+				</li>
+
+         <li id="testimony">
+          <a data-toggle="collapse" data-parent="#testimony" href="#testimony_c" class="collapsed <?php if(isset($activeLink['admin'])) echo "active" ?>" >
+                  <span class="glyphicon glyphicon-tasks sidebar-icon"></span> Testimonies
+                  <span class="plus-sidebar"><span class="glyphicon glyphicon-chevron-down"></span></span>
+                </a>
+        <div id="testimony_c" class="panel-collapse collapse sidebar-links-inner <?php if(isset($activeLink['testimony'])) echo "My Page" ?>">
+           <ul class="inner-sidebar-links">
+                    <li class="<?php if(isset($activeLink['testimony']['general'])) echo "active" ?>"><a href="<?php echo site_url("admin/testimony/testimony") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Un-Approved Testimony'; //lang("ctn_342") ?></a></li>
+                     <li class="<?php if(isset($activeLink['showtestimony']['general'])) echo "active" ?>"><a href="<?php echo site_url("admin/testimony/testimony/show") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Approved Testimony'; //lang("ctn_342") ?></a></li>
+           </ul>
+                </div>
+        </li>
+            <?php
+            }
+            else
+            {
+              ?>
+            
+            <li id="admin_my_referral">
+                <a data-toggle="collapse" data-parent="#admin_my_referral" href="#admin_my_referral_c" class="collapsed <?php if(isset($activeLink['admin'])) echo "active" ?>" >
+                  <span class="glyphicon glyphicon-tasks sidebar-icon"></span> My Referrals
+                  <span class="plus-sidebar"><span class="glyphicon glyphicon-chevron-down"></span></span>
+                </a>
+                <div id="admin_my_referral_c" class="panel-collapse collapse sidebar-links-inner <?php if(isset($activeLink['mypage'])) echo "My Page" ?>">
+                  <ul class="inner-sidebar-links">
+                    <li class="<?php if(isset($activeLink['viewreferal']['general'])) echo "active" ?>"><a href="<?php echo site_url("referal/view_referal") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'View Referrals'; //lang("ctn_342") ?></a></li>
+            
+                    <li class="<?php if(isset($activeLink['referalbonus']['general'])) echo "active" ?>"><a href="<?php echo site_url("referal/view_referal/referalbonus") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Referral Bonus'; //lang("ctn_342") ?></a></li>
+                   
+
+                  </ul>
+                </div>
+              </li>
+            
+            
+
+            <!-- <li id="admin_get_help">
+                <a data-toggle="collapse" data-parent="#admin_get_help" href="#admin_get_help_c" class="collapsed <?php if(isset($activeLink['admin'])) echo "active" ?>" >
+                  <span class="glyphicon glyphicon-tasks sidebar-icon"></span> Recieve Help
+                  <span class="plus-sidebar"><span class="glyphicon glyphicon-chevron-down"></span></span>
+                </a>
+                <div id="admin_get_help_c" class="panel-collapse collapse sidebar-links-inner <?php if(isset($activeLink['mypage'])) echo "My Page" ?>">
+                  <ul class="inner-sidebar-links">
+                    <li class="<?php if(isset($activeLink['makerequest']['general'])) echo "active" ?>"><a href="<?php echo site_url("request/request/") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Make Request'; //lang("ctn_342") ?></a></li>
+
+                    <li class="<?php if(isset($activeLink['paymentrequestconfirmation']['general'])) echo "active" ?>"><a href="<?php echo site_url("request/request/payment") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Payment Confirmation'; //lang("ctn_342") ?></a></li>
+                    -->
+                    <li class="<?php if(isset($activeLink['requesthistory']['general'])) echo "active" ?>"><a href="<?php echo site_url("request/request/requesthistory") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Request History'; //lang("ctn_342") ?></a></li>
+                    <!--
+                    <li class="<?php if(isset($activeLink['paymentrequesthistory']['general'])) echo "active" ?>"><a href="<?php echo site_url("request/request/paymenthistory") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Payment History'; //lang("ctn_342") ?></a></li>
+					-->
+					 <li class="<?php if(isset($activeLink['writetestimony']['general'])) echo "active" ?>"><a href="<?php echo site_url("request/request/writetestimony") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Write Testimony'; //lang("ctn_342") ?></a></li>
+           <!--
+                  </ul>
+                </div>
+              </li>              
+             -->   <!--<li id="admin_provide_help">
+                <a data-toggle="collapse" data-parent="#admin_provide_help" href="#admin_provide_help_c" class="collapsed <?php if(isset($activeLink['admin'])) echo "active" ?>" >
+                  <span class="glyphicon glyphicon-tasks sidebar-icon"></span> Provide Help
+                  <span class="plus-sidebar"><span class="glyphicon glyphicon-chevron-down"></span></span>
+                </a>
+                -->
+               <!-- <div id="admin_provide_help_c" class="panel-collapse collapse sidebar-links-inner <?php if(isset($activeLink['mypage'])) echo "My Page" ?>">
+                
+                  <ul class="inner-sidebar-links">
+                    <li class="<?php if(isset($activeLink['newdonation']['general'])) echo "active" ?>"><a href="<?php echo site_url("provide/provide/") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'New Donation'; //lang("ctn_342") ?></a></li>
+
+                    <li class="<?php if(isset($activeLink['makepayment']['general'])) echo "active" ?>"><a href="<?php echo site_url("provide/provide/makepayment") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Make Payment'; //lang("ctn_342") ?></a></li>
+                    -->
+
+                    <li class="<?php if(isset($activeLink['transactionhistory']['general'])) echo "active" ?>"><a href="<?php echo site_url("provide/provide/transactionhistory") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Transaction History'; //lang("ctn_342") ?></a></li>
+                    <!--
+                    <li class="<?php if(isset($activeLink['allpayment']['general'])) echo "active" ?>"><a href="<?php echo site_url("provide/provide/allpayment") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'All Payment'; //lang("ctn_342") ?></a></li>
+                  </ul>
+                </div>
+              </li> -->
+              <!-- <li id="admin_account">
+                <a data-toggle="collapse" data-parent="#admin_account" href="#admin_account_c" class="collapsed <?php if(isset($activeLink['admin'])) echo "active" ?>" >
+                  <span class="glyphicon glyphicon-tasks sidebar-icon"></span> My Account
+                  <span class="plus-sidebar"><span class="glyphicon glyphicon-chevron-down"></span></span>
+                </a>
+                <div id="admin_account_c" class="panel-collapse collapse sidebar-links-inner <?php if(isset($activeLink['mypage'])) echo "My Page" ?>">
+                 <ul class="inner-sidebar-links">
+                    <li class="<?php if(isset($activeLink['accountdetails']['general'])) echo "active" ?>"><a href="<?php echo site_url("account/account/") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Account Details'; //lang("ctn_342") ?></a></li>
+
+                     <li class="<?php if(isset($activeLink['profilemanagement']['general'])) echo "active" ?>"><a href="<?php echo site_url("account/account/profilemanagement") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Profile Management'; //lang("ctn_342") ?></a></li>
+
+                      <li class="<?php if(isset($activeLink['passwordchanage']['general'])) echo "active" ?>"><a href="<?php echo site_url("account/account/passwordchange") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Password Change'; //lang("ctn_342") ?></a></li>
+
+              -->
+              <li class="<?php if(isset($activeLink['extend']['general'])) echo "active" ?>"><a href="<?php echo site_url("extend") ?>"><span class="glyphicon glyphicon-cog sidebar-icon"></span> <?php echo 'Extend Requests'; //lang("ctn_156") ?></a></li>
+                <li class="<?php if(isset($activeLink['logout']['general'])) echo "active" ?>"><a href="<?php echo site_url("login/logout/" . $this->security->get_csrf_hash()) ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Log Out'; //lang("ctn_342") ?></a></li>
+
+                <!--
+                  </ul>   -->
+                  
+                  <!-- <li id="admin_view_testimonies">
+                <a data-toggle="collapse" data-parent="#admin_view_testimonies" href="#admin_view_testimonies_c" class="collapsed <?php if(isset($activeLink['admin'])) echo "active" ?>" >
+                  <span class="glyphicon glyphicon-tasks sidebar-icon"></span>View Testimonies
+                  <span class="plus-sidebar"><span class="glyphicon glyphicon-chevron-down"></span></span>
+                </a>
+               <div id="admin_view_testimonies_c" class="panel-collapse collapse sidebar-links-inner <?php if(isset($activeLink['testimonie'])) echo "My Page" ?>">
+                  <ul class="inner-sidebar-links">
+                    <li class="<?php if(isset($activeLink['addtestimonies']['general'])) echo "active" ?>"><a href="<?php echo site_url("testimonies/addtestimonies") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Add Testimonies'; //lang("ctn_342") ?></a></li>
+                    <li class="<?php if(isset($activeLink['viewtestimonies']['general'])) echo "active" ?>"><a href="<?php echo site_url("testimonies/addtestimonies/viewtestimonies") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'View Testimonies'; //lang("ctn_342") ?></a></li>
+                  </ul>
+                </div>
+              </li>  -->
+                </div>
+                <?php
+              }
+              ?>
+                
+            
+          </ul>
+        </div>
+     <div class="col-sm-9 col-sm-offset-3 col-md-10 col-md-offset-2 main">
+     <?php
+     if($this->user->info->ID != '1')
+     {
+      ?>
+<div class="custom-nav">
+<ul class="nav navbar-nav">
+<li id="admin_account" class="cus-nav">
+                <a data-toggle="collapse" data-parent="#admin_account" href="#admin_account_c" class=" <?php if(isset($activeLink['admin'])) echo "active" ?>" >
+                   My Account
+                  <span class="plus-sidebar"><span class="glyphicon glyphicon-chevron-down"></span></span>
+                </a>
+                <div id="admin_account_c" class="panel-collapse  sidebar-links-inner cus-inner-links<?php if(isset($activeLink['mypage'])) echo "My Page" ?>">
+                 <ul class="inner-sidebar-links">
+                    <li class="<?php if(isset($activeLink['accountdetails']['general'])) echo "active" ?>"><a href="<?php echo site_url("admin/account/account/") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Account Details'; //lang("ctn_342") ?></a></li>
+
+                     <li class="<?php if(isset($activeLink['profilemanagement']['general'])) echo "active" ?>"><a href="<?php echo site_url("admin/account/account/profilemanagement") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Profile Management'; //lang("ctn_342") ?></a></li>
+
+                      <li class="<?php if(isset($activeLink['passwordchanage']['general'])) echo "active" ?>"><a href="<?php echo site_url("admin/account/account/passwordchange") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Password Change'; //lang("ctn_342") ?></a></li>
+
+
+                <li class="<?php if(isset($activeLink['logout']['general'])) echo "active" ?>"><a href="<?php echo site_url("admin/login/logout/" . $this->security->get_csrf_hash()) ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Log Out'; //lang("ctn_342") ?></a></li>
+                  </ul>   
+                </div> 
+        </li>
+
+<li id="admin_provide_help" class="cus-nav">
+                <a data-toggle="collapse" data-parent="#admin_provide_help" href="#admin_provide_help_c" class=" <?php if(isset($activeLink['admin'])) echo "active" ?>" >
+                  Give Help
+                  <span class="plus-sidebar"><span class="glyphicon glyphicon-chevron-down"></span></span>
+                </a>
+                <div id="admin_provide_help_c" class="panel-collapse sidebar-links-inner cus-inner-links<?php if(isset($activeLink['mypage'])) echo "My Page" ?>">
+                  <ul class="inner-sidebar-links ">
+                    <li class="<?php if(isset($activeLink['newdonation']['general'])) echo "active" ?>"><a href="<?php echo site_url("provide/provide/") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'New Donation'; //lang("ctn_342") ?></a></li>
+
+                    <li class="<?php if(isset($activeLink['makepayment']['general'])) echo "active" ?>"><a href="<?php echo site_url("provide/provide/makepayment") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Make Payment'; //lang("ctn_342") ?></a></li>
+
+                    <li class="<?php if(isset($activeLink['transactionhistory']['general'])) echo "active" ?>"><a href="<?php echo site_url("provide/provide/transactionhistory") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Transaction History'; //lang("ctn_342") ?></a></li>
+
+                    <li class="<?php if(isset($activeLink['allpayment']['general'])) echo "active" ?>"><a href="<?php echo site_url("provide/provide/allpayment") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'All Payment'; //lang("ctn_342") ?></a></li>
+                  </ul>
+                </div>
+              </li>
+
+  <li id="admin_get_help" class="cus-nav">
+                <a data-toggle="collapse" data-parent="#admin_get_help" href="#admin_get_help_c" class="<?php if(isset($activeLink['admin'])) echo "active" ?>" >
+                  Receive Help
+                  <span class="plus-sidebar"><span class="glyphicon glyphicon-chevron-down"></span></span>
+                </a>
+                <div id="admin_get_help_c" class="panel-collapse  sidebar-links-inner cus-inner-links <?php if(isset($activeLink['mypage'])) echo "My Page" ?>">
+                  <ul class="inner-sidebar-links ">
+                    <li class="<?php if(isset($activeLink['makerequest']['general'])) echo "active" ?>"><a href="<?php echo site_url("request/request/") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Make Request'; //lang("ctn_342") ?></a></li>
+
+                    <li class="<?php if(isset($activeLink['paymentrequestconfirmation']['general'])) echo "active" ?>"><a href="<?php echo site_url("request/request/payment") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Payment Confirmation'; //lang("ctn_342") ?></a></li>
+
+                    <li class="<?php if(isset($activeLink['requesthistory']['general'])) echo "active" ?>"><a href="<?php echo site_url("request/request/requesthistory") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Request History'; //lang("ctn_342") ?></a></li>
+              
+                    <li class="<?php if(isset($activeLink['paymentrequesthistory']['general'])) echo "active" ?>"><a href="<?php echo site_url("request/request/paymenthistory") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Payment History'; //lang("ctn_342") ?></a></li>
+          
+           <li class="<?php if(isset($activeLink['writetestimony']['general'])) echo "active" ?>"><a href="<?php echo site_url("request/request/writetestimony") ?>"><span class="glyphicon glyphicon-arrow-right admin-sb-link"></span> <?php echo 'Write Testimony'; //lang("ctn_342") ?></a></li>
+                  </ul>
+                </div>
+              </li>  
+
+            
+</ul></div>
+<?php
+}
+?>
+
+        
+        <?php if($this->settings->info->install) : ?>
+          <div class="row">
+                        <div class="col-md-12">
+                                <div class="alert alert-info"><b><span class="glyphicon glyphicon-warning-sign"></span></b> <a href="<?php echo site_url("install") ?>">Great job on uploading all the files and setting up the site correctly! Let's now create the Admin account and set the default settings. Click here! This message will disappear once you have run the install process.</a></div>
+                        </div>
+                    </div>
+        <?php endif; ?>
+        <?php $gl = $this->session->flashdata('globalmsg'); 
+        $gl2 = $this->session->flashdata('globalmsg2'); ?>
+        <?php if(!empty($gl)) :?>
+                    <div class="row">
+                        <div class="col-md-12">
+                                <div class="alert alert-success"><b><span class="glyphicon glyphicon-ok"></span></b> <?php echo $this->session->flashdata('globalmsg') ?></div>
+                        </div>
+                    </div>
+        <?php endif; ?>
+        
+
+        <?php echo $content ?>
+
+        <hr>
+        <p class="align-center small-text"><?php echo $this->settings->info->site_name ?> <!--  - <a href="<?php echo site_url("home/change_language") ?>"><?php echo lang("ctn_171") ?> --></a></p>
+
+          </div>
+      </div>
+    </div>
+    
+	<script src="<?php echo base_url();?>js/bitcoin.js"></script>
+	<script src="<?php echo base_url();?>js/bitcoin2.js"></script>
+    </body>
+</html>
